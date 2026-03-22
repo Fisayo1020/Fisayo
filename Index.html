@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elite Marketing Pro</title><style>
+/* ===================== RESET ===================== */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* ===================== BODY ===================== */
+body{
+font-family:'Segoe UI',sans-serif;
+background:#f4f6f9;
+color:#333;
+line-height:1.6;
+}
+
+header{
+background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+color:#fff;
+padding:30px;
+text-align:center;
+}
+
+header h1{font-size:40px;}
+header p{opacity:0.8;}
+
+nav{
+display:flex;
+justify-content:center;
+gap:25px;
+margin-top:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+transition:0.3s;
+}
+nav a:hover{color:#00eaff;}
+
+section{padding:60px 20px;}
+.container{max-width:1200px;margin:auto;}
+
+.card{
+background:white;
+padding:25px;
+margin:20px 0;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+.card:hover{transform:translateY(-5px);}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:8px;
+background:#0077ff;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{background:#0056cc;}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.hidden{display:none;}
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+.dark{
+background:#111 !important;
+color:#fff !important;
+}
+
+</style></head><body><header>
+<h1>Elite Marketing Pro</h1>
+<p>Build Smart Campaigns That Convert</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#analytics">Analytics</a>
+<a href="#form">Start</a>
+</nav>
+</header><!-- ================= HOME ================= --><section id="home">
+<div class="container">
+<div class="card">
+<h2>Welcome to Elite Marketing</h2>
+<p>This platform helps you run powerful advertising campaigns with smart automation and insights.</p>
+</div><div class="grid">
+<div class="card"><h3>SEO Optimization</h3><p>Rank higher on Google easily.</p></div>
+<div class="card"><h3>Social Media Ads</h3><p>Reach millions instantly.</p></div>
+<div class="card"><h3>Email Marketing</h3><p>Convert leads to customers.</p></div>
+<div class="card"><h3>Automation</h3><p>Save time with smart tools.</p></div>
+</div>
+</div>
+</section><!-- ================= FEATURES ================= --><section id="features">
+<div class="container">
+<div class="card">
+<h2>Powerful Features</h2>
+<ul>
+<li>AI Campaign Suggestions</li>
+<li>Real-time Analytics Dashboard</li>
+<li>Customer Segmentation</li>
+<li>Ad Budget Optimization</li>
+<li>Conversion Tracking</li>
+</ul>
+</div>
+</div>
+</section><!-- ================= ANALYTICS ================= --><section id="analytics">
+<div class="container">
+<div class="card">
+<h2>Live Analytics</h2>
+<p>Watch your campaign performance update in real-time.</p>
+<div id="stats"></div>
+</div>
+</div>
+</section><!-- ================= FORM ================= --><section id="form">
+<div class="container">
+<div class="card">
+<h2>Create Campaign</h2>
+<form id="formData">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="text" id="business" placeholder="Business Name" required>
+<select id="budget">
+<option value="Low">Low Budget</option>
+<option value="Medium">Medium Budget</option>
+<option value="High">High Budget</option>
+</select>
+<textarea id="goal" placeholder="Campaign Goal"></textarea>
+<button type="submit">Launch Campaign</button>
+</form>
+</div>
+</div>
+</section><!-- ================= RESULT ================= --><section id="result" class="hidden">
+<div class="container">
+<div class="card">
+<h2>Campaign Result</h2>
+<div id="output"></div>
+<button onclick="back()">Back</button>
+</div>
+</div>
+</section><footer>
+<p>© 2026 Elite Marketing Pro</p>
+</footer><script>
+// ================= NAVIGATION =================
+document.querySelectorAll('nav a').forEach(link=>{
+link.addEventListener('click',function(e){
+e.preventDefault();
+document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+});
+});
+
+// ================= FORM =================
+const form=document.getElementById('formData');
+const result=document.getElementById('result');
+const output=document.getElementById('output');
+
+form.addEventListener('submit',function(e){
+e.preventDefault();
+
+let name=document.getElementById('name').value;
+let email=document.getElementById('email').value;
+let business=document.getElementById('business').value;
+let budget=document.getElementById('budget').value;
+let goal=document.getElementById('goal').value;
+
+let strategy="";
+
+if(budget==='Low') strategy="Focus on organic growth + social media";
+if(budget==='Medium') strategy="Use Facebook & Google Ads";
+if(budget==='High') strategy="Full multi-channel advertising";
+
+output.innerHTML=`
+<h3>Campaign Summary</h3>
+<p><b>Name:</b> ${name}</p>
+<p><b>Email:</b> ${email}</p>
+<p><b>Business:</b> ${business}</p>
+<p><b>Budget:</b> ${budget}</p>
+<p><b>Goal:</b> ${goal}</p>
+<hr>
+<p><b>Recommended Strategy:</b> ${strategy}</p>
+`;
+
+result.classList.remove('hidden');
+document.getElementById('form').classList.add('hidden');
+});
+
+function back(){
+result.classList.add('hidden');
+document.getElementById('form').classList.remove('hidden');
+}
+
+// ================= ANALYTICS =================
+function generateStats(){
+let views=Math.floor(Math.random()*5000);
+let clicks=Math.floor(Math.random()*2000);
+let sales=Math.floor(Math.random()*500);
+
+let stats=document.getElementById('stats');
+stats.innerHTML=`
+<p>Views: ${views}</p>
+<p>Clicks: ${clicks}</p>
+<p>Sales: ${sales}</p>
+`;
+}
+setInterval(generateStats,3000);
+
+// ================= DARK MODE =================
+const btn=document.createElement('button');
+btn.innerText="Toggle Dark Mode";
+document.body.appendChild(btn);
+
+btn.addEventListener('click',()=>{
+document.body.classList.toggle('dark');
+});
+
+// ================= EXTRA FEATURES =================
+
+// Typing effect
+const text="Grow Your Business Faster 🚀";
+let i=0;
+function type(){
+if(i<text.length){
+document.title+=text.charAt(i);
+i++;
+setTimeout(type,100);
+}
+}
+type();
+
+// Fake notifications
+setInterval(()=>{
+console.log("New lead generated!");
+},5000);
+
+// Button animation
+form.querySelector('button').addEventListener('mouseover',()=>{
+form.querySelector('button').style.transform='scale(1.05)';
+});
+
+form.querySelector('button').addEventListener('mouseout',()=>{
+form.querySelector('button').style.transform='scale(1)';
+});
+
+// Validation highlight
+form.addEventListener('input',()=>{
+if(form.checkValidity()){
+form.querySelector('button').style.background='green';
+}else{
+form.querySelector('button').style.background='#0077ff';
+}
+});
+
+// Scroll animation
+window.addEventListener('scroll',()=>{
+document.querySelectorAll('.card').forEach(card=>{
+let position=card.getBoundingClientRect().top;
+if(position<window.innerHeight-50){
+card.style.opacity=1;
+card.style.transform='translateY(0)';
+}else{
+card.style.opacity=0;
+card.style.transform='translateY(50px)';
+}
+});
+});
+
+// Initial style
+
+document.querySelectorAll('.card').forEach(card=>{
+card.style.opacity=0;
+card.style.transform='translateY(50px)';
+card.style.transition='0.6s';
+});
+
+</script></body>
+</html>
